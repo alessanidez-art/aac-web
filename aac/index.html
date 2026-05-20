@@ -1,0 +1,585 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>AAC | Comunicación Interna Estratégica</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+
+<style>
+*{
+	margin:0;
+	padding:0;
+	box-sizing:border-box;
+}
+
+html{
+	scroll-behavior:smooth;
+}
+
+body{
+	background:#F7F1EA;
+	font-family:'Poppins', Arial, sans-serif;
+	color:#24182F;
+	overflow-x:hidden;
+}
+
+a{
+	text-decoration:none;
+	color:inherit;
+}
+
+header{
+	width:100%;
+	padding:38px 7%;
+	display:flex;
+	justify-content:space-between;
+	align-items:center;
+	background:#F7F1EA;
+	position:relative;
+	z-index:10;
+}
+
+.logo img{
+	height:115px;
+	width:auto;
+	display:block;
+}
+
+nav a{
+	margin-left:34px;
+	font-size:13px;
+	font-weight:700;
+	letter-spacing:1px;
+	color:#24182F;
+	transition:.3s ease;
+}
+
+nav a:hover{
+	color:#F27462;
+}
+
+.hero{
+	min-height:720px;
+	padding:45px 7% 90px;
+	display:grid;
+	grid-template-columns:48% 52%;
+	align-items:center;
+	gap:40px;
+	background:#F7F1EA;
+}
+
+.hero-text{
+	position:relative;
+	z-index:3;
+}
+
+.hero h1{
+	font-size:80px;
+	line-height:.98;
+	letter-spacing:-4px;
+	font-weight:900;
+	color:#24182F;
+}
+
+.hero h1 span{
+	color:#F27462;
+}
+
+.hero p{
+	margin-top:28px;
+	max-width:500px;
+	font-size:17px;
+	line-height:1.8;
+	color:#5B5165;
+}
+
+.hero-btn{
+	display:inline-block;
+	margin-top:34px;
+	background:#F27462;
+	color:white;
+	padding:16px 30px;
+	border-radius:100px;
+	font-size:13px;
+	font-weight:800;
+	letter-spacing:1px;
+	transition:.35s ease;
+}
+
+.hero-btn:hover,
+.cta-btn:hover{
+	transform:translateY(-4px);
+	box-shadow:0 15px 30px rgba(242,116,98,.35);
+}
+
+.hero-visual{
+	position:relative;
+	height:560px;
+	border-radius:42px;
+	background:#24182F;
+	overflow:hidden;
+	box-shadow:0 25px 70px rgba(36,24,47,.18);
+}
+
+.float-img{
+	position:absolute;
+	border-radius:30px;
+	overflow:hidden;
+	padding:8px;
+	background:#F7F1EA;
+	box-shadow:0 22px 45px rgba(0,0,0,.22);
+	animation:float 6s ease-in-out infinite;
+	z-index:2;
+}
+
+.float-img img{
+	width:100%;
+	height:100%;
+	object-fit:cover;
+	border-radius:22px;
+	display:block;
+}
+
+.img1{
+	width:260px;
+	height:330px;
+	left:35px;
+	top:45px;
+	animation-delay:0s;
+}
+
+.img2{
+	width:230px;
+	height:270px;
+	right:38px;
+	top:30px;
+	animation-delay:1.2s;
+}
+
+.img3{
+	width:270px;
+	height:230px;
+	left:110px;
+	bottom:35px;
+	animation-delay:2s;
+}
+
+.img4{
+	width:210px;
+	height:250px;
+	right:70px;
+	bottom:55px;
+	animation-delay:.6s;
+}
+
+@keyframes float{
+	0%{transform:translateY(0) rotate(0deg);}
+	50%{transform:translateY(-18px) rotate(1.5deg);}
+	100%{transform:translateY(0) rotate(0deg);}
+}
+
+.hero-visual::before{
+	content:"";
+	position:absolute;
+	width:360px;
+	height:360px;
+	border-radius:50%;
+	background:#F27462;
+	top:-120px;
+	right:-100px;
+	opacity:.22;
+	z-index:1;
+}
+
+.hero-visual::after{
+	content:"";
+	position:absolute;
+	inset:0;
+	background:linear-gradient(135deg,rgba(242,116,98,.22),transparent 45%,rgba(98,0,94,.28));
+	pointer-events:none;
+	z-index:3;
+}
+
+.intro{
+	background:#24182F;
+	color:white;
+	padding:90px 7%;
+}
+
+.intro-content{
+	display:grid;
+	grid-template-columns:42% 58%;
+	gap:60px;
+	align-items:center;
+}
+
+.intro h2{
+	font-size:52px;
+	line-height:1.08;
+	letter-spacing:-2px;
+}
+
+.intro h2 span{
+	color:#F27462;
+}
+
+.intro p{
+	font-size:17px;
+	line-height:1.9;
+	color:#EDE6EF;
+	max-width:680px;
+}
+
+.services{
+	padding:100px 7%;
+	background:#F7F1EA;
+}
+
+.services-header{
+	margin-bottom:45px;
+}
+
+.services-header .small{
+	color:#F27462;
+	font-size:13px;
+	font-weight:800;
+	letter-spacing:2px;
+	text-transform:uppercase;
+	margin-bottom:12px;
+}
+
+.services-header h2{
+	font-size:58px;
+	line-height:1;
+	letter-spacing:-3px;
+	color:#24182F;
+}
+
+.services-grid{
+	display:grid;
+	grid-template-columns:repeat(3,1fr);
+	gap:24px;
+}
+
+.service{
+	background:#FBF7F1;
+	border-radius:28px;
+	padding:38px;
+	min-height:270px;
+	box-shadow:0 16px 38px rgba(36,24,47,.07);
+	border:1px solid rgba(36,24,47,.06);
+	transition:.4s ease;
+}
+
+.service:hover{
+	transform:translateY(-12px);
+	box-shadow:0 25px 55px rgba(36,24,47,.13);
+}
+
+.service-number{
+	color:#F27462;
+	font-size:15px;
+	font-weight:800;
+	margin-bottom:42px;
+}
+
+.service h3{
+	font-size:27px;
+	line-height:1.08;
+	color:#24182F;
+	margin-bottom:16px;
+}
+
+.service p{
+	font-size:15px;
+	line-height:1.8;
+	color:#5B5165;
+}
+
+.phrase{
+	padding:30px 7% 100px;
+	background:#F7F1EA;
+	text-align:center;
+}
+
+.phrase h2{
+	font-size:68px;
+	line-height:1.04;
+	letter-spacing:-3.5px;
+	color:#24182F;
+	max-width:980px;
+	margin:auto;
+}
+
+.phrase span{
+	color:#F27462;
+}
+
+.cta{
+	background:#24182F;
+	color:white;
+	padding:75px 7%;
+	border-top-left-radius:45px;
+	border-top-right-radius:45px;
+}
+
+.cta-inner{
+	display:flex;
+	justify-content:space-between;
+	align-items:flex-end;
+	gap:40px;
+}
+
+.cta h2{
+	font-size:52px;
+	line-height:1;
+	letter-spacing:-2.5px;
+}
+
+.cta h2 span{
+	color:#F27462;
+}
+
+.cta p{
+	margin-top:18px;
+	max-width:440px;
+	font-size:16px;
+	line-height:1.8;
+	color:rgba(255,255,255,.72);
+}
+
+.cta-btn{
+	background:#F27462;
+	color:white;
+	padding:16px 30px;
+	border-radius:100px;
+	font-size:13px;
+	font-weight:800;
+	letter-spacing:1px;
+	white-space:nowrap;
+	display:inline-block;
+	transition:.35s ease;
+}
+
+footer{
+	background:#24182F;
+	color:rgba(255,255,255,.5);
+	text-align:center;
+	padding:25px;
+	font-size:13px;
+}
+
+@media(max-width:900px){
+
+	header{
+		padding:28px 7%;
+	}
+
+	.logo img{
+		height:85px;
+	}
+
+	nav{
+		display:none;
+	}
+
+	.hero{
+		grid-template-columns:1fr;
+		padding-top:40px;
+	}
+
+	.hero h1{
+		font-size:54px;
+	}
+
+	.hero-visual{
+		height:520px;
+	}
+
+	.img1{
+		width:220px;
+		height:280px;
+		left:20px;
+		top:40px;
+	}
+
+	.img2{
+		width:190px;
+		height:240px;
+		right:20px;
+		top:70px;
+	}
+
+	.img3{
+		width:230px;
+		height:200px;
+		left:45px;
+		bottom:45px;
+	}
+
+	.img4{
+		width:180px;
+		height:220px;
+		right:30px;
+		bottom:70px;
+	}
+
+	.intro-content,
+	.services-grid{
+		grid-template-columns:1fr;
+	}
+
+	.services-header h2,
+	.phrase h2{
+		font-size:42px;
+	}
+
+	.cta-inner{
+		flex-direction:column;
+		align-items:flex-start;
+	}
+}
+</style>
+</head>
+
+<body>
+
+<header data-aos="fade-down">
+	<div class="logo">
+		<img src="FOTOS/aac.png" alt="AAC Logo">
+	</div>
+
+	<nav>
+		<a href="index.html">INICIO</a>
+		<a href="servicios.html">SERVICIOS</a>
+		<a href="nosotros.html">NOSOTROS</a>
+		<a href="contacto.html">CONTACTO</a>
+	</nav>
+</header>
+
+<section class="hero">
+
+	<div class="hero-text" data-aos="fade-right">
+		<h1>
+			Transformar<br>
+			<span>PYMES</span><br>
+			desde adentro.
+		</h1>
+
+		<p>
+			Estrategias internas para fortalecer equipos, cultura y reputación desde el interior de la organización.
+		</p>
+
+		<a href="servicios.html" class="hero-btn">CONOCE AAC</a>
+	</div>
+
+	<div class="hero-visual" data-aos="zoom-in">
+
+		<div class="float-img img1">
+			<img src="FOTOS/inicial.png" alt="Equipo AAC">
+		</div>
+
+		<div class="float-img img2">
+			<img src="FOTOS/ceo.png" alt="Liderazgo AAC">
+		</div>
+
+		<div class="float-img img3">
+			<img src="FOTOS/wow.png" alt="Comunicación interna AAC">
+		</div>
+
+		<div class="float-img img4">
+			<img src="FOTOS/nose.png" alt="Cultura organizacional AAC">
+		</div>
+
+	</div>
+
+</section>
+
+<section class="intro">
+	<div class="intro-content">
+		<h2 data-aos="fade-right">
+			Cuando la casa está en orden,<br>
+			<span>se nota.</span>
+		</h2>
+
+		<p data-aos="fade-left">
+			En AAC creemos que una organización se fortalece desde adentro: en la forma como comunica, conecta, escucha y alinea a sus equipos. Por eso acompañamos a las PYMES a construir una comunicación interna más clara, humana y estratégica.
+		</p>
+	</div>
+</section>
+
+<section class="services">
+	<div class="services-header" data-aos="fade-up">
+		<div class="small">Lo que hacemos</div>
+
+		<h2>
+			Estrategia.<br>
+			Cultura.<br>
+			Conexión.
+		</h2>
+	</div>
+
+	<div class="services-grid">
+		<div class="service" data-aos="fade-up" data-aos-delay="100">
+			<div class="service-number">01</div>
+			<h3>Diagnóstico interno</h3>
+			<p>Identificamos cómo se comunica la empresa por dentro y qué oportunidades existen para mejorar.</p>
+		</div>
+
+		<div class="service" data-aos="fade-up" data-aos-delay="250">
+			<div class="service-number">02</div>
+			<h3>Estrategia organizacional</h3>
+			<p>Diseñamos acciones internas alineadas con la cultura, los equipos y los objetivos de cada empresa.</p>
+		</div>
+
+		<div class="service" data-aos="fade-up" data-aos-delay="400">
+			<div class="service-number">03</div>
+			<h3>Acompañamiento</h3>
+			<p>Acompañamos la implementación para que la estrategia no se quede en el papel.</p>
+		</div>
+	</div>
+</section>
+
+<section class="phrase">
+	<h2 data-aos="zoom-in">
+		Las mejores empresas no son las que parecen perfectas,
+		sino las que tienen <span>bases fuertes por dentro.</span>
+	</h2>
+</section>
+
+<section class="cta">
+	<div class="cta-inner">
+		<div data-aos="fade-right">
+			<h2>
+				Hablemos<br>
+				de tu <span>PYME.</span>
+			</h2>
+
+			<p>
+				Acompañamos organizaciones que quieren fortalecer su comunicación, cultura y sentido de pertenencia.
+			</p>
+		</div>
+
+		<a href="contacto.html" class="cta-btn" data-aos="fade-left">CONTACTAR AAC</a>
+	</div>
+</section>
+
+<footer>
+	AAC | Comunicación Interna Estratégica
+</footer>
+
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+
+<script>
+AOS.init({
+	duration:1000,
+	once:false,
+	offset:120,
+	easing:'ease-out-cubic'
+});
+</script>
+
+</body>
+</html>

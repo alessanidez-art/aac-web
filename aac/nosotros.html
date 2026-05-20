@@ -1,0 +1,882 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Nosotras | AAC</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+
+<style>
+
+*{
+	margin:0;
+	padding:0;
+	box-sizing:border-box;
+}
+
+html{
+	scroll-behavior:smooth;
+}
+
+body{
+	background:#F7F1EA;
+	font-family:'Poppins', sans-serif;
+	color:#24182F;
+	overflow-x:hidden;
+}
+
+a{
+	text-decoration:none;
+	color:inherit;
+}
+
+header{
+	padding:38px 7%;
+	display:flex;
+	justify-content:space-between;
+	align-items:center;
+	background:#F7F1EA;
+}
+
+.logo img{
+	height:115px;
+	width:auto;
+	object-fit:contain;
+	display:block;
+}
+
+nav a{
+	margin-left:34px;
+	font-size:13px;
+	font-weight:700;
+	letter-spacing:1px;
+	color:#24182F;
+	transition:.3s ease;
+}
+
+nav a:hover{
+	color:#F27462;
+}
+
+.hero-about{
+	min-height:680px;
+	padding:70px 7% 100px;
+	display:grid;
+	grid-template-columns:52% 48%;
+	gap:50px;
+	align-items:center;
+	background:#24182F;
+	color:white;
+	position:relative;
+	overflow:hidden;
+}
+
+.hero-about::after{
+	content:"";
+	position:absolute;
+	left:0;
+	bottom:0;
+	width:100%;
+	height:18px;
+	background:linear-gradient(90deg,#F27462,#CB4263,#9B1466,#62005E);
+}
+
+.about-left{
+	position:relative;
+	z-index:2;
+}
+
+.small{
+	color:#F27462;
+	font-size:13px;
+	font-weight:800;
+	letter-spacing:2px;
+	text-transform:uppercase;
+	margin-bottom:18px;
+}
+
+.hero-about h1{
+	font-size:82px;
+	line-height:.95;
+	letter-spacing:-5px;
+	font-weight:900;
+	color:white;
+}
+
+.hero-about h1 span{
+	color:#F27462;
+}
+
+.hero-about p{
+	margin-top:30px;
+	max-width:570px;
+	font-size:17px;
+	line-height:1.9;
+	color:#EEE5EA;
+}
+
+.hero-btn{
+	display:inline-block;
+	margin-top:34px;
+	background:#F27462;
+	color:white;
+	padding:16px 30px;
+	border-radius:100px;
+	font-size:13px;
+	font-weight:800;
+	letter-spacing:1px;
+	transition:.35s ease;
+}
+
+.hero-btn:hover,
+.cta-btn:hover{
+	transform:translateY(-4px);
+	box-shadow:0 15px 30px rgba(242,116,98,.35);
+}
+
+.about-right{
+	display:flex;
+	justify-content:center;
+	position:relative;
+	z-index:2;
+}
+
+.photo-frame{
+	width:420px;
+	background:#F7F1EA;
+	border-radius:34px;
+	padding:18px;
+	box-shadow:0 30px 70px rgba(0,0,0,.25);
+	transform:rotate(2deg);
+	transition:.45s ease;
+}
+
+.photo-frame:hover{
+	transform:rotate(0deg) translateY(-10px);
+}
+
+.photo-frame img{
+	width:100%;
+	height:440px;
+	object-fit:cover;
+	object-position:center;
+	border-radius:24px;
+	display:block;
+}
+
+.photo-caption{
+	margin-top:15px;
+	background:#F27462;
+	color:white;
+	border-radius:20px;
+	padding:18px;
+	font-size:15px;
+	font-weight:800;
+}
+
+.photo-caption span{
+	font-size:12px;
+	font-weight:400;
+	letter-spacing:1px;
+	text-transform:uppercase;
+}
+
+.founder{
+	padding:100px 7%;
+	background:#F7F1EA;
+}
+
+.founder-grid{
+	display:grid;
+	grid-template-columns:38% 62%;
+	gap:70px;
+	align-items:start;
+}
+
+.founder h2{
+	font-size:58px;
+	line-height:1;
+	letter-spacing:-3px;
+	color:#24182F;
+}
+
+.founder h2 span{
+	color:#F27462;
+}
+
+.founder p{
+	font-size:16px;
+	line-height:1.95;
+	color:#5B5165;
+	margin-bottom:22px;
+}
+
+.network{
+	padding:0 7% 105px;
+	background:#F7F1EA;
+}
+
+.network-box{
+	background:#FBF7F1;
+	border-radius:38px;
+	padding:60px;
+	box-shadow:0 15px 40px rgba(36,24,47,.07);
+	transition:.4s ease;
+}
+
+.network-box:hover{
+	transform:translateY(-8px);
+	box-shadow:0 25px 55px rgba(36,24,47,.12);
+}
+
+.network-grid{
+	display:grid;
+	grid-template-columns:40% 60%;
+	gap:60px;
+	align-items:start;
+}
+
+.network h2{
+	font-size:58px;
+	line-height:1;
+	letter-spacing:-3px;
+	color:#24182F;
+}
+
+.network h2 span{
+	color:#F27462;
+}
+
+.network p{
+	font-size:16px;
+	line-height:1.95;
+	color:#5B5165;
+	margin-bottom:22px;
+}
+
+.team{
+	padding:0 7% 110px;
+	background:#F7F1EA;
+}
+
+.team-header{
+	margin-bottom:42px;
+	display:flex;
+	justify-content:space-between;
+	align-items:flex-end;
+	gap:30px;
+}
+
+.team-header h2{
+	font-size:58px;
+	line-height:1;
+	letter-spacing:-3px;
+	color:#24182F;
+}
+
+.team-header h2 span{
+	color:#F27462;
+}
+
+.team-header p{
+	max-width:440px;
+	font-size:15px;
+	line-height:1.8;
+	color:#5B5165;
+}
+
+.team-slider{
+	position:relative;
+}
+
+.team-track{
+	display:flex;
+	gap:24px;
+	overflow-x:auto;
+	scroll-behavior:smooth;
+	padding:10px 4px 25px;
+}
+
+.team-track::-webkit-scrollbar{
+	display:none;
+}
+
+.team-card{
+	min-width:260px;
+	background:#FBF7F1;
+	border-radius:30px;
+	padding:32px 24px;
+	text-align:center;
+	box-shadow:0 15px 40px rgba(36,24,47,.08);
+	border:1px solid rgba(36,24,47,.06);
+	transition:.4s ease;
+}
+
+.team-card:hover{
+	transform:translateY(-12px);
+	box-shadow:0 25px 55px rgba(36,24,47,.13);
+}
+
+.team-photo{
+	width:145px;
+	height:145px;
+	margin:0 auto 24px;
+	border-radius:50%;
+	padding:5px;
+	background:linear-gradient(135deg,#F27462,#CB4263,#9B1466);
+}
+
+.team-photo img{
+	width:100%;
+	height:100%;
+	object-fit:cover;
+	object-position:center top;
+	border-radius:50%;
+	display:block;
+}
+
+.team-card h3{
+	font-size:20px;
+	color:#24182F;
+	margin-bottom:8px;
+}
+
+.team-card h4{
+	font-size:13px;
+	color:#F27462;
+	text-transform:uppercase;
+	letter-spacing:1px;
+	margin-bottom:16px;
+}
+
+.team-card p{
+	font-size:14px;
+	line-height:1.8;
+	color:#5B5165;
+}
+
+.team-arrow{
+	position:absolute;
+	top:42%;
+	transform:translateY(-50%);
+	width:46px;
+	height:46px;
+	border-radius:50%;
+	border:none;
+	background:#24182F;
+	color:white;
+	font-size:24px;
+	cursor:pointer;
+	z-index:5;
+	box-shadow:0 10px 25px rgba(36,24,47,.18);
+	transition:.3s ease;
+}
+
+.team-arrow:hover{
+	background:#F27462;
+	transform:translateY(-50%) scale(1.08);
+}
+
+.team-arrow.left{
+	left:-18px;
+}
+
+.team-arrow.right{
+	right:-18px;
+}
+
+.why{
+	padding:0 7% 110px;
+	background:#F7F1EA;
+}
+
+.why-header{
+	margin-bottom:50px;
+}
+
+.why-header h2{
+	font-size:62px;
+	line-height:1;
+	letter-spacing:-3px;
+	color:#24182F;
+}
+
+.why-grid{
+	display:grid;
+	grid-template-columns:repeat(3,1fr);
+	gap:24px;
+}
+
+.why-card{
+	background:#FBF7F1;
+	border-radius:30px;
+	padding:40px;
+	box-shadow:0 15px 40px rgba(36,24,47,.07);
+	border:1px solid rgba(36,24,47,.06);
+	min-height:260px;
+	transition:.4s ease;
+}
+
+.why-card:hover{
+	transform:translateY(-12px);
+	box-shadow:0 25px 55px rgba(36,24,47,.13);
+}
+
+.why-number{
+	color:#F27462;
+	font-size:14px;
+	font-weight:800;
+	margin-bottom:40px;
+}
+
+.why-card h3{
+	font-size:28px;
+	line-height:1.05;
+	margin-bottom:18px;
+	color:#24182F;
+}
+
+.why-card p{
+	font-size:15px;
+	line-height:1.9;
+	color:#5B5165;
+}
+
+.phrase{
+	padding:20px 7% 105px;
+	text-align:center;
+	background:#F7F1EA;
+}
+
+.phrase h2{
+	font-size:70px;
+	line-height:1.03;
+	letter-spacing:-3px;
+	max-width:1050px;
+	margin:auto;
+	color:#24182F;
+}
+
+.phrase span{
+	color:#F27462;
+}
+
+.cta{
+	background:#24182F;
+	color:white;
+	padding:80px 7%;
+	border-top-left-radius:45px;
+	border-top-right-radius:45px;
+}
+
+.cta-inner{
+	display:flex;
+	justify-content:space-between;
+	align-items:flex-end;
+	gap:40px;
+}
+
+.cta h2{
+	font-size:54px;
+	line-height:1;
+	letter-spacing:-3px;
+}
+
+.cta h2 span{
+	color:#F27462;
+}
+
+.cta p{
+	margin-top:18px;
+	max-width:450px;
+	font-size:16px;
+	line-height:1.8;
+	color:rgba(255,255,255,.72);
+}
+
+.cta-btn{
+	background:#F27462;
+	color:white;
+	padding:16px 30px;
+	border-radius:100px;
+	font-size:13px;
+	font-weight:800;
+	letter-spacing:1px;
+	white-space:nowrap;
+	display:inline-block;
+	transition:.35s ease;
+}
+
+footer{
+	background:#24182F;
+	color:rgba(255,255,255,.5);
+	text-align:center;
+	padding:25px;
+	font-size:13px;
+}
+
+@media(max-width:900px){
+
+	nav{
+		display:none;
+	}
+
+	.logo img{
+		height:85px;
+	}
+
+	.hero-about{
+		grid-template-columns:1fr;
+		padding-top:65px;
+	}
+
+	.hero-about h1{
+		font-size:54px;
+	}
+
+	.photo-frame{
+		width:100%;
+		max-width:390px;
+	}
+
+	.founder-grid,
+	.network-grid,
+	.why-grid{
+		grid-template-columns:1fr;
+	}
+
+	.founder h2,
+	.network h2,
+	.team-header h2,
+	.why-header h2,
+	.phrase h2{
+		font-size:42px;
+	}
+
+	.team-header{
+		flex-direction:column;
+		align-items:flex-start;
+	}
+
+	.team-card{
+		min-width:240px;
+	}
+
+	.team-arrow.left{
+		left:-8px;
+	}
+
+	.team-arrow.right{
+		right:-8px;
+	}
+
+	.cta-inner{
+		flex-direction:column;
+		align-items:flex-start;
+	}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<header data-aos="fade-down">
+
+	<div class="logo">
+		<img src="FOTOS/aac.png" alt="AAC Logo">
+	</div>
+
+	<nav>
+		<a href="index.html">INICIO</a>
+		<a href="servicios.html">SERVICIOS</a>
+		<a href="nosotros.html">NOSOTROS</a>
+		<a href="contacto.html">CONTACTO</a>
+	</nav>
+
+</header>
+
+<section class="hero-about">
+
+	<div class="about-left" data-aos="fade-right">
+
+		<div class="small">Nosotros</div>
+
+		<h1>
+			Somos<br>
+			<span>aac</span>
+		</h1>
+
+		<p>
+			Somos una consultora en red que conecta estrategia, creatividad y acompañamiento cercano para ayudar a las PYMES a fortalecer su cultura, alinear equipos y comunicar mejor desde adentro.
+		</p>
+
+		<a href="#team" class="hero-btn">CONOCE AL EQUIPO</a>
+
+	</div>
+
+	<div class="about-right" data-aos="zoom-in">
+
+		<div class="photo-frame">
+
+			<img src="FOTOS/equipo.png" alt="Equipo AAC">
+
+			<div class="photo-caption">
+				Un equipo flexible y estratégico<br>
+				<span>Comunicación Interna Estratégica</span>
+			</div>
+
+		</div>
+
+	</div>
+
+</section>
+
+<section class="founder">
+
+	<div class="founder-grid">
+
+		<h2 data-aos="fade-right">
+			Una consultora pensada para empresas que quieren crecer <span>desde adentro.</span>
+		</h2>
+
+		<div data-aos="fade-left">
+
+			<p>
+				AAC nace para acompañar a PYMES que necesitan organizar, fortalecer y volver más estratégica su comunicación interna.
+			</p>
+
+			<p>
+				Entendemos que muchas empresas crecen rápido, pero sus canales, mensajes, dinámicas internas y formas de trabajar no siempre crecen al mismo ritmo.
+			</p>
+
+			<p>
+				Por eso, nuestro trabajo conecta diagnóstico, estrategia, endomarketing y acompañamiento para que la comunicación deje de ser improvisada y se convierta en una herramienta real de cultura, pertenencia y coherencia.
+			</p>
+
+		</div>
+
+	</div>
+
+</section>
+
+<section class="network" id="network">
+
+	<div class="network-box" data-aos="zoom-in">
+
+		<div class="network-grid">
+
+			<h2 data-aos="fade-right">
+				Somos una <span>Networked Agency.</span>
+			</h2>
+
+			<div data-aos="fade-left">
+
+				<p>
+					AAC funciona bajo un modelo de agencia en red: una estructura flexible que permite conectar aliados, perfiles y conocimientos según las necesidades de cada proyecto.
+				</p>
+
+				<p>
+					Esto significa que cada empresa recibe una solución ajustada a su realidad, sin depender de una estructura rígida o de costos innecesarios.
+				</p>
+
+				<p>
+					El modelo permite sumar especialistas y acompañamiento estratégico cuando el proyecto lo necesita.
+				</p>
+
+			</div>
+
+		</div>
+
+	</div>
+
+</section>
+
+<section class="team" id="team">
+
+	<div class="team-header" data-aos="fade-up">
+
+		<div>
+			<div class="small">Nuestro equipo</div>
+			<h2>
+				Personas que hacen posible <span>AAC.</span>
+			</h2>
+		</div>
+
+		<p>
+			Un equipo en red con perfiles estratégicos, creativos y administrativos que se integran según las necesidades de cada PYME.
+		</p>
+
+	</div>
+
+	<div class="team-slider" data-aos="fade-up">
+
+		<button class="team-arrow left" onclick="moveTeam(-1)">‹</button>
+
+		<div class="team-track" id="teamTrack">
+
+			<div class="team-card">
+				<div class="team-photo">
+					<img src="FOTOS/ale.png" alt="Alessandra Anidez">
+				</div>
+				<h3>Alessandra Anidez</h3>
+				<h4>Fundadora &amp; directora estratégica</h4>
+				<p>Lidera la visión de AAC y desarrolla estrategias de comunicación interna y endomarketing para PYMES.</p>
+			</div>
+
+			<div class="team-card">
+				<div class="team-photo">
+					<img src="FOTOS/nico.png" alt="Nicolás Ramírez">
+				</div>
+				<h3>Nicolás Ramírez</h3>
+				<h4>Diseñador gráfico</h4>
+				<p>Crea piezas visuales, presentaciones y materiales gráficos alineados con la estrategia.</p>
+			</div>
+
+			<div class="team-card">
+				<div class="team-photo">
+					<img src="FOTOS/mari.png" alt="Mariana Torres">
+				</div>
+				<h3>Mariana Torres</h3>
+				<h4>Consultora senior</h4>
+				<p>Lidera diagnósticos, estrategias internas y acompañamiento directo con los clientes.</p>
+			</div>
+
+			<div class="team-card">
+				<div class="team-photo">
+					<img src="FOTOS/lau.png" alt="Laura Méndez">
+				</div>
+				<h3>Laura Méndez</h3>
+				<h4>Consultora junior</h4>
+				<p>Apoya la investigación, el levantamiento de información y la ejecución de proyectos.</p>
+			</div>
+
+			<div class="team-card">
+				<div class="team-photo">
+					<img src="FOTOS/sofi.png" alt="Sofía Herrera">
+				</div>
+				<h3>Sofía Herrera</h3>
+				<h4>Community &amp; contenido</h4>
+				<p>Desarrolla contenidos internos, campañas y mensajes para fortalecer la cultura.</p>
+			</div>
+
+			<div class="team-card">
+				<div class="team-photo">
+					<img src="FOTOS/juanpa.png" alt="Juan Pablo Rojas">
+				</div>
+				<h3>Juan Pablo Rojas</h3>
+				<h4>Analista estratégico</h4>
+				<p>Organiza datos, indicadores y hallazgos para convertirlos en decisiones accionables.</p>
+			</div>
+
+			<div class="team-card">
+				<div class="team-photo">
+					<img src="FOTOS/cami.png" alt="Camila Duarte">
+				</div>
+				<h3>Camila Duarte</h3>
+				<h4>Coordinadora administrativa</h4>
+				<p>Gestiona cronogramas, contratos, seguimiento y relación operativa con clientes.</p>
+			</div>
+
+		</div>
+
+		<button class="team-arrow right" onclick="moveTeam(1)">›</button>
+
+	</div>
+
+</section>
+
+<section class="why">
+
+	<div class="why-header" data-aos="fade-up">
+
+		<div class="small">Nuestra forma de trabajar</div>
+
+		<h2>
+			Una agencia flexible para empresas reales.
+		</h2>
+
+	</div>
+
+	<div class="why-grid">
+
+		<div class="why-card" data-aos="fade-up" data-aos-delay="100">
+			<div class="why-number">01</div>
+			<h3>Estructura adaptable</h3>
+			<p>Nos ajustamos a las necesidades, presupuesto y momento de cada organización.</p>
+		</div>
+
+		<div class="why-card" data-aos="fade-up" data-aos-delay="250">
+			<div class="why-number">02</div>
+			<h3>Aliados estratégicos</h3>
+			<p>Integramos diferentes perfiles según el tipo de reto comunicativo que tenga la empresa.</p>
+		</div>
+
+		<div class="why-card" data-aos="fade-up" data-aos-delay="400">
+			<div class="why-number">03</div>
+			<h3>Acompañamiento cercano</h3>
+			<p>Trabajamos como una extensión estratégica de la empresa.</p>
+		</div>
+
+	</div>
+
+</section>
+
+<section class="phrase">
+
+	<h2 data-aos="zoom-in">
+		AAC existe para demostrar que las PYMES también pueden construir comunicación interna <span>estratégica y sostenible.</span>
+	</h2>
+
+</section>
+
+<section class="cta">
+
+	<div class="cta-inner">
+
+		<div data-aos="fade-right">
+			<h2>
+				Hablemos<br>
+				de tu <span>empresa.</span>
+			</h2>
+
+			<p>
+				Construyamos una comunicación interna más estratégica, humana y alineada con tu organización.
+			</p>
+		</div>
+
+		<a href="contacto.html" class="cta-btn" data-aos="fade-left">
+			CONTACTAR AAC
+		</a>
+
+	</div>
+
+</section>
+
+<footer>
+	AAC — Anidez Comunicaciones | Comunicación Interna Estratégica
+</footer>
+
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+
+<script>
+AOS.init({
+	duration:1000,
+	once:false,
+	offset:120,
+	easing:'ease-out-cubic'
+});
+
+function moveTeam(direction){
+	const track = document.getElementById("teamTrack");
+	track.scrollBy({
+		left: direction * 300,
+		behavior: "smooth"
+	});
+}
+</script>
+
+</body>
+</html>
